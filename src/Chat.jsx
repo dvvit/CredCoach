@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-
+const API_URL = import.meta.env.VITE_API_URL || '';
 const IDEAS = ['How can I improve my score?', 'How much should I pay?', 'Should I close an old card?'];
 
 export default function Chat({ profile }) {
@@ -16,7 +16,7 @@ export default function Chat({ profile }) {
     setLog(l => [...l, { who: 'me', text: message }]);
     let answer;
     try {
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, profile }) });
+      const r = await fetch(`${API_URL}/api/chat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, profile }) });
       const j = await r.json();
       answer = { who: 'bot', text: r.ok ? j.text : j.error, ai: j.source === 'ai' };
     } catch { answer = { who: 'bot', text: 'I cannot reach the server right now.' }; }

@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as E from './engine.js';
@@ -55,6 +56,11 @@ const earliest = () => new Date(Date.parse(today()) + 2 * 86400000).toISOString(
 const withErrors = p => ({ ...p, accounts: [...F.detectErrors(p.report), ...p.accounts.filter(a => a.flag)] });
 
 export const app = express();
+
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+}));
+
 app.use(express.json({ limit: '50kb' }));
 
 app.get('/api/profiles', (_req, res) => res.json(profiles));

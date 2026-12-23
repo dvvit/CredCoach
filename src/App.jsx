@@ -4,6 +4,7 @@ import Debt from './Debt.jsx';
 import Reminders, { when } from './Reminders.jsx';
 import Report from './Report.jsx';
 
+const API_URL = import.meta.env.VITE_API_URL || '';
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const pct = n => Math.round(n * 100) + '%';
 const day = s => new Date(s + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' });
@@ -63,7 +64,7 @@ export default function App() {
   const [copied, setCopied] = useState('');
 
   useEffect(() => {
-    fetch('/api/profiles').then(r => r.json()).then(list => {
+    fetch(`${API_URL}/api/profiles`).then(r => r.json()).then(list => {
       setProfiles(list);
       setProfile(p => p || list[0]);
     }).catch(() => setError('Cannot reach the server. Is it running?'));
@@ -74,7 +75,7 @@ export default function App() {
     if (profile.id === 'me') setMine(profile);
     const ctl = new AbortController();
     try { localStorage.setItem('credcoach2', JSON.stringify({ profile, mine: profile.id === 'me' ? profile : mine })); } catch {}
-    fetch('/api/analyse', {
+    fetch(`${API_URL}/api/analyse`, {
       method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ profile, ...(budget !== null && { budget }), ...(monthly !== null && { monthly }), target, purchase, ...loan })
     }).then(async r => {
