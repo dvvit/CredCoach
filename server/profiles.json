@@ -1,0 +1,164 @@
+[
+  {
+    "id": "aarav",
+    "name": "Aarav Sharma",
+    "story": "Salaried, high card usage",
+    "latePayments12m": 1,
+    "enquiries6m": 3,
+    "oldestAccountYears": 3,
+    "hasSecuredLoan": false,
+    "cards": [
+      {
+        "id": "c1",
+        "name": "Everyday card",
+        "limit": 100000,
+        "balance": 82000,
+        "apr": 42,
+        "min": 4100,
+        "dueDay": 27
+      },
+      {
+        "id": "c2",
+        "name": "Travel card",
+        "limit": 150000,
+        "balance": 54000,
+        "apr": 39,
+        "min": 2700,
+        "dueDay": 5
+      },
+      {
+        "id": "c3",
+        "name": "Shopping card",
+        "limit": 50000,
+        "balance": 9000,
+        "apr": 36,
+        "min": 500,
+        "dueDay": 14
+      }
+    ],
+    "accounts": [],
+    "loans": [
+      {
+        "id": "l1",
+        "name": "Personal loan",
+        "balance": 180000,
+        "apr": 15,
+        "min": 6500,
+        "dueDay": 3
+      }
+    ],
+    "report": [
+      {
+        "id": "r1",
+        "lender": "Example Bank",
+        "number": "4821",
+        "type": "Credit card",
+        "status": "Active",
+        "balance": 82000,
+        "mine": true,
+        "youClosed": false,
+        "markedLate": true,
+        "dueDate": "2026-08-10",
+        "paidDate": "2026-08-08"
+      },
+      {
+        "id": "r2",
+        "lender": "Sample Finance",
+        "number": "1090",
+        "type": "Personal loan",
+        "status": "Active",
+        "balance": 0,
+        "mine": true,
+        "youClosed": true,
+        "markedLate": false,
+        "dueDate": "",
+        "paidDate": ""
+      },
+      {
+        "id": "r3",
+        "lender": "Demo Credit",
+        "number": "7755",
+        "type": "Consumer loan",
+        "status": "Active",
+        "balance": 24000,
+        "mine": false,
+        "youClosed": false,
+        "markedLate": false,
+        "dueDate": "",
+        "paidDate": ""
+      }
+    ],
+    "paid": {}
+  },
+  {
+    "id": "priya",
+    "name": "Priya Nair",
+    "story": "Good score, planning a home loan",
+    "latePayments12m": 0,
+    "enquiries6m": 1,
+    "oldestAccountYears": 6,
+    "hasSecuredLoan": true,
+    "cards": [
+      {
+        "id": "c1",
+        "name": "Primary card",
+        "limit": 300000,
+        "balance": 96000,
+        "apr": 42,
+        "min": 4800,
+        "dueDay": 27
+      },
+      {
+        "id": "c2",
+        "name": "Fuel card",
+        "limit": 80000,
+        "balance": 12000,
+        "apr": 39,
+        "min": 600,
+        "dueDay": 5
+      }
+    ],
+    "accounts": [],
+    "loans": [],
+    "report": [
+      {
+        "id": "r1",
+        "lender": "Example Bank",
+        "number": "2201",
+        "type": "Credit card",
+        "status": "Active",
+        "balance": 96000,
+        "mine": true,
+        "youClosed": false,
+        "markedLate": false,
+        "dueDate": "",
+        "paidDate": ""
+      }
+    ],
+    "paid": {}
+  },
+  {
+    "id": "rohan",
+    "name": "Rohan Das",
+    "story": "New to credit",
+    "latePayments12m": 0,
+    "enquiries6m": 2,
+    "oldestAccountYears": 1,
+    "hasSecuredLoan": false,
+    "cards": [
+      {
+        "id": "c1",
+        "name": "First card",
+        "limit": 40000,
+        "balance": 31000,
+        "apr": 42,
+        "min": 1550,
+        "dueDay": 27
+      }
+    ],
+    "accounts": [],
+    "loans": [],
+    "report": [],
+    "paid": {}
+  }
+]
